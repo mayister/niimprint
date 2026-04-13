@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"c:/Users/crmin/OneDrive/dev/niimbot-web/\"*.html)"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+body {
+    overflow-x: hidden;
+}
+
+#canvas-container {
+    background: repeating-conic-gradient(#2a2a2a 0% 25%, #222 0% 50%) 50% / 16px 16px;
+    min-height: 200px;
+    overflow: auto;
+}
+
+#label-canvas {
+    background: white;
+    cursor: crosshair;
+    image-rendering: pixelated;
+}
+
+#preview-canvas {
+    background: white;
+    image-rendering: pixelated;
+    max-width: 100%;
+}
+
+#elements-list .element-item {
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 2px;
+}
+
+#elements-list .element-item:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+#elements-list .element-item.selected {
+    background: rgba(13,110,253,0.3);
+    border: 1px solid rgba(13,110,253,0.5);
+}
+
+#print-log {
+    font-size: 11px;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.prop-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.prop-row label {
+    min-width: 50px;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.prop-row input, .prop-row select, .prop-row textarea {
+    font-size: 12px;
+}
+
+.handle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #0d6efd;
+    border: 1px solid #fff;
+}
