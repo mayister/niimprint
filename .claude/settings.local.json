@@ -1,7 +1,23 @@
 {
   "permissions": {
     "allow": [
-      "Bash(ls \"c:/Users/crmin/OneDrive/dev/niimbot-web/\"*.html)"
+      "Bash(ls \"c:/Users/crmin/OneDrive/dev/niimbot-web/\"*.html)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:printers.niim.blue)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:www.niimbot.com)",
+      "WebFetch(domain:niimbots.com)",
+      "WebFetch(domain:pepita.com)",
+      "WebFetch(domain:advanti.com)",
+      "WebFetch(domain:www.barcodelookup.com)",
+      "WebFetch(domain:www.ean-search.org)",
+      "WebFetch(domain:www.cavaraty.com)",
+      "WebFetch(domain:www.ebay.com)",
+      "WebFetch(domain:www.niimbot.co.za)",
+      "WebFetch(domain:niimbot.eu)",
+      "WebFetch(domain:niimbot.com.au)",
+      "WebFetch(domain:www.chavda.com)"
     ]
   }
 }

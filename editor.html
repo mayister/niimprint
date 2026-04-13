@@ -57,15 +57,37 @@
                         <div class="d-flex align-items-center gap-2 flex-wrap">
                             <label class="form-label mb-0 small fw-bold">Label Size:</label>
                             <select class="form-select form-select-sm" id="label-preset" style="width:auto">
-                                <option value="15x30">15 x 30 mm</option>
-                                <option value="15x26">15 x 26 mm</option>
-                                <option value="15x40">15 x 40 mm</option>
-                                <option value="15x50">15 x 50 mm</option>
-                                <option value="12x22">12 x 22 mm</option>
-                                <option value="12x30">12 x 30 mm</option>
-                                <option value="12x40">12 x 40 mm</option>
-                                <option value="14x22">14 x 22 mm</option>
-                                <option value="14x30">14 x 30 mm</option>
+                                <optgroup label="D-series">
+                                    <option value="12x22">12 x 22 mm</option>
+                                    <option value="12x30">12 x 30 mm</option>
+                                    <option value="12x40">12 x 40 mm</option>
+                                    <option value="14x28">14 x 28 mm</option>
+                                    <option value="14x30">14 x 30 mm</option>
+                                    <option value="14x40">14 x 40 mm</option>
+                                    <option value="15x30">15 x 30 mm</option>
+                                    <option value="15x50">15 x 50 mm</option>
+                                    <option value="25x50">25 x 50 mm</option>
+                                    <option value="12.5x74">12.5 x 74 mm (cable)</option>
+                                </optgroup>
+                                <optgroup label="B-series">
+                                    <option value="30x15">30 x 15 mm</option>
+                                    <option value="30x20">30 x 20 mm</option>
+                                    <option value="31x31">31 x 31 mm (round)</option>
+                                    <option value="40x15">40 x 15 mm</option>
+                                    <option value="40x20">40 x 20 mm</option>
+                                    <option value="40x30">40 x 30 mm</option>
+                                    <option value="40x40">40 x 40 mm</option>
+                                    <option value="40x60">40 x 60 mm</option>
+                                    <option value="40x70">40 x 70 mm</option>
+                                    <option value="42x21">42 x 21 mm</option>
+                                    <option value="50x15">50 x 15 mm</option>
+                                    <option value="50x30">50 x 30 mm</option>
+                                    <option value="50x50">50 x 50 mm (round)</option>
+                                    <option value="50x80">50 x 80 mm</option>
+                                    <option value="70x40">70 x 40 mm</option>
+                                    <option value="25x76">25 x 76 mm (cable)</option>
+                                    <option value="30x70">30 x 70 mm (jewelry)</option>
+                                </optgroup>
                                 <option value="custom">Custom...</option>
                             </select>
                             <div class="d-flex align-items-center gap-1" id="custom-size-group" style="display:none !important">

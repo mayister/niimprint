@@ -2,12 +2,75 @@
     // --- Constants ---
     const MM_PER_INCH = 25.4;
 
+    // Barcode (EAN-13) → Cartridge info mapping
+    // name: cartridge model name
+    // w: tape width (mm), h: printable length (mm)
+    // count: number of labels per cartridge
+    // cable labels: cable=true, foldAt (mm), tailLen (mm), tailWidth (mm)
+    const CARTRIDGE_DB = {
+        // === D-series (D11/D110/D101) - Standard labels ===
+        '6972842743558': { name: 'T12*22-260',           w: 12,   h: 22,  count: 260 },
+        '6972842747594': { name: '12*30-210 WHITE-HW',   w: 12,   h: 30,  count: 210 },
+        '6972842743572': { name: 'T12*40-160',           w: 12,   h: 40,  count: 160 },
+        '6972842743589': { name: 'T15*30-210',           w: 15,   h: 30,  count: 210 },
+        '6972842743596': { name: 'T15*50-130',           w: 15,   h: 50,  count: 130 },
+        '6972842743725': { name: 'TT14*30-195',          w: 14,   h: 30,  count: 195 },
+        '6972842743831': { name: 'TT14*40-160',          w: 14,   h: 40,  count: 160 },
+        '6975746630696': { name: 'T14*28-220',           w: 14,   h: 28,  count: 220 },
+        '6975746632522': { name: 'T25*50-130',           w: 25,   h: 50,  count: 130 },
+
+        // === D-series - Cable labels (12.5mm, fold at center, half-width tail) ===
+        '6972842747624': { name: 'T12.5*74+35-60',       w: 12.5, h: 74,  count: 60,
+                           cable: true, foldAt: 37, tailLen: 35, tailWidth: 6.25 },
+        '6972842743787': { name: 'T12.5*109-65 WHITE',   w: 12.5, h: 74,  count: 65,
+                           cable: true, foldAt: 37, tailLen: 35, tailWidth: 6.25 },
+        '6972842743794': { name: 'T12.5*74+35-65 BLUE',  w: 12.5, h: 74,  count: 65,
+                           cable: true, foldAt: 37, tailLen: 35, tailWidth: 6.25 },
+        '6972842743800': { name: 'T12.5*74+35-65 GREEN', w: 12.5, h: 74,  count: 65,
+                           cable: true, foldAt: 37, tailLen: 35, tailWidth: 6.25 },
+        '6972842743817': { name: 'T12.5*74+35-65 RED',   w: 12.5, h: 74,  count: 65,
+                           cable: true, foldAt: 37, tailLen: 35, tailWidth: 6.25 },
+        '6975746637701': { name: 'T12.5*74+35-65 YELLOW',w: 12.5, h: 74,  count: 65,
+                           cable: true, foldAt: 37, tailLen: 35, tailWidth: 6.25 },
+        '6971501227095': { name: 'T12.5*109-65 WHITE',   w: 12.5, h: 74,  count: 65,
+                           cable: true, foldAt: 37, tailLen: 35, tailWidth: 6.25 },
+
+        // === B-series (B1/B21/B3S) - Standard labels ===
+        '6971501227941': { name: 'T50*30-230',           w: 50,   h: 30,  count: 230 },
+        '6971501227910': { name: 'T50*15-460',           w: 50,   h: 15,  count: 460 },
+        '6975746630979': { name: 'T30*15-460',           w: 30,   h: 15,  count: 460 },
+        '6975746630467': { name: 'T50*50-150 ROUND',     w: 50,   h: 50,  count: 150 },
+        '6975746634540': { name: 'T40*70-110',           w: 40,   h: 70,  count: 110 },
+        '6971501227743': { name: 'T40*20-320',           w: 40,   h: 20,  count: 320 },
+        '6971501227699': { name: 'T30*20-320',           w: 30,   h: 20,  count: 320 },
+        '6975746633802': { name: 'T42*21-205',           w: 42,   h: 21,  count: 205 },
+        '6971501227736': { name: 'T40*15-460',           w: 40,   h: 15,  count: 460 },
+        '6975746633574': { name: 'T40*40-180',           w: 40,   h: 40,  count: 180 },
+        '6971501220607': { name: 'T50*80-95',            w: 50,   h: 80,  count: 95  },
+        '6975746638852': { name: 'T70*40-180',           w: 70,   h: 40,  count: 180 },
+        '6971501221871': { name: 'T30*70-100 JEWELRY',   w: 30,   h: 70,  count: 100 },
+        '6975746632805': { name: 'TT40*30-230 CLEAR',    w: 40,   h: 30,  count: 230 },
+        '6975746634397': { name: 'TT50*50-150 CLEAR RND',w: 50,   h: 50,  count: 150 },
+        '6975746634410': { name: 'TT40*60-125 CLEAR',    w: 40,   h: 60,  count: 125 },
+        '6975746634373': { name: 'TT50*80-95 CLEAR',     w: 50,   h: 80,  count: 95  },
+        '6975746630238': { name: 'TT40*20-320 CLEAR',    w: 40,   h: 20,  count: 320 },
+        '6975746633734': { name: 'T31*31-210 CLEAR RND', w: 31,   h: 31,  count: 210 },
+
+        // === B-series - Cable labels ===
+        '6972842740700': { name: 'T25*76-200 CABLE WHITE',  w: 25, h: 76, count: 200, cable: true, foldAt: 38, tailLen: 38, tailWidth: 12.5 },
+        '6975746630665': { name: 'T25*76-200 CABLE BLUE',   w: 25, h: 76, count: 200, cable: true, foldAt: 38, tailLen: 38, tailWidth: 12.5 },
+        '6975746630658': { name: 'T25*76-200 CABLE GREEN',  w: 25, h: 76, count: 200, cable: true, foldAt: 38, tailLen: 38, tailWidth: 12.5 },
+        '6975746630672': { name: 'T25*76-200 CABLE YELLOW', w: 25, h: 76, count: 200, cable: true, foldAt: 38, tailLen: 38, tailWidth: 12.5 },
+        '6975746630641': { name: 'T25*76-200 CABLE RED',    w: 25, h: 76, count: 200, cable: true, foldAt: 38, tailLen: 38, tailWidth: 12.5 },
+    };
+
     // --- State ---
     let printer = null;
     let elements = [];
     let selectedId = null;
     let dragState = null; // { id, startX, startY, elemStartX, elemStartY }
     let resizeState = null; // { id, handle, startX, startY, origW, origH, origX, origY }
+    let currentCartridge = null; // CARTRIDGE_DB entry for current cartridge
     let nextId = 1;
 
     // Label dimensions in pixels (landscape: width=length, height=tape width)
@@ -74,6 +137,14 @@
         // Landscape: width = length direction, height = tape width
         labelWidthPx = mmToPx(lengthMm, dpi);
         labelHeightPx = mmToPx(tapeWidthMm, dpi);
+
+        // Match preset to a cable label in CARTRIDGE_DB (if not already set by RFID)
+        if (!currentCartridge || currentCartridge.w !== tapeWidthMm || currentCartridge.h !== lengthMm) {
+            const match = Object.values(CARTRIDGE_DB).find(
+                c => c.w === tapeWidthMm && c.h === lengthMm
+            );
+            currentCartridge = (match && match.cable) ? match : null;
+        }
 
         labelPxInfo.textContent = `${labelWidthPx} x ${labelHeightPx} px (landscape)`;
         updateCanvasScale();
@@ -148,33 +219,51 @@
 
             const barcodeStr = new TextDecoder().decode(rfid.barcode);
             const serialStr = new TextDecoder().decode(rfid.serial);
+            const uuidHex = Array.from(rfid.uuid).map(b => b.toString(16).padStart(2, '0')).join('');
             const remaining = rfid.total_len - rfid.used_len;
 
-            cartridgeInfo.innerHTML =
-                `<span class="badge bg-dark me-1">Barcode: ${barcodeStr}</span>` +
-                `<span class="badge bg-dark me-1">Type: ${rfid.type}</span>` +
-                `<span class="badge bg-dark">Remaining: ${remaining}/${rfid.total_len}</span>`;
+            const cartridge = CARTRIDGE_DB[barcodeStr];
+            currentCartridge = cartridge || null;
 
-            // Try to parse label dimensions from barcode
-            const sizeMatch = barcodeStr.match(/(\d+)[xX*](\d+)/);
-            if (sizeMatch) {
-                const w = parseInt(sizeMatch[1]);
-                const h = parseInt(sizeMatch[2]);
-                if (w >= 5 && w <= 50 && h >= 10 && h <= 200) {
-                    // Check if there's a matching preset
-                    const presetVal = `${w}x${h}`;
-                    const option = labelPreset.querySelector(`option[value="${presetVal}"]`);
-                    if (option) {
-                        labelPreset.value = presetVal;
-                    } else {
-                        labelPreset.value = 'custom';
-                        customWidthMm.value = w;
-                        customHeightMm.value = h;
-                    }
-                    updateLabelSize();
-                    logPrint(`Cartridge size detected: ${w}x${h}mm`);
+            if (cartridge) {
+                let sizeBadge;
+                if (cartridge.cable) {
+                    sizeBadge =
+                        `<span class="badge bg-dark me-1">${cartridge.w}x${cartridge.h}mm print</span>` +
+                        `<span class="badge bg-dark me-1">+${cartridge.tailLen}mm tape (${cartridge.tailWidth}mm wide)</span>`;
+                } else {
+                    sizeBadge = `<span class="badge bg-dark me-1">${cartridge.w}x${cartridge.h}mm</span>`;
                 }
+                cartridgeInfo.innerHTML =
+                    `<span class="badge bg-success me-1">${cartridge.name}</span>` +
+                    sizeBadge +
+                    `<span class="badge bg-dark">Remaining: ${remaining}/${rfid.total_len}</span>`;
+
+                // Auto-select label size
+                const presetVal = `${cartridge.w}x${cartridge.h}`;
+                const option = labelPreset.querySelector(`option[value="${presetVal}"]`);
+                if (option) {
+                    labelPreset.value = presetVal;
+                } else {
+                    labelPreset.value = 'custom';
+                    customWidthMm.value = cartridge.w;
+                    customHeightMm.value = cartridge.h;
+                }
+                updateLabelSize();
+                const tailInfo = cartridge.cable ? ` + ${cartridge.tailLen}mm tape` : '';
+                logPrint(`Cartridge detected: ${cartridge.name} (${cartridge.w}x${cartridge.h}mm print${tailInfo})`);
+            } else {
+                cartridgeInfo.innerHTML =
+                    `<span class="badge bg-warning text-dark me-1">Unknown: ${barcodeStr}</span>` +
+                    `<span class="badge bg-dark me-1">Type: ${rfid.type}</span>` +
+                    `<span class="badge bg-dark">Remaining: ${remaining}/${rfid.total_len}</span>`;
+                logPrint(`Unknown cartridge barcode: ${barcodeStr}`);
+                logPrint(`Please add this barcode to CARTRIDGE_DB with the correct label size.`);
             }
+
+            logPrint(`RFID UUID: ${uuidHex}`);
+            logPrint(`RFID Barcode: ${barcodeStr}, Serial: ${serialStr}`);
+            logPrint(`RFID Type: ${rfid.type}, Total: ${rfid.total_len}, Used: ${rfid.used_len}`);
         } catch (e) {
             cartridgeInfo.textContent = 'Read failed: ' + e.message;
         }
@@ -235,9 +324,16 @@
 
     // --- Rendering ---
     function render() {
-        canvas.width = labelWidthPx * canvasScale;
+        // Extra width for cable label tail visualization
+        let displayWidthPx = labelWidthPx;
+        if (currentCartridge && currentCartridge.cable) {
+            const dpi = parseInt(printerDpi.value);
+            displayWidthPx += mmToPx(currentCartridge.tailLen, dpi);
+        }
+
+        canvas.width = displayWidthPx * canvasScale;
         canvas.height = labelHeightPx * canvasScale;
-        canvas.style.width = (labelWidthPx * canvasScale) + 'px';
+        canvas.style.width = (displayWidthPx * canvasScale) + 'px';
         canvas.style.height = (labelHeightPx * canvasScale) + 'px';
 
         ctx.setTransform(canvasScale, 0, 0, canvasScale, 0, 0);
@@ -246,6 +342,49 @@
         // White background
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, labelWidthPx, labelHeightPx);
+
+        // Cable label guides (behind elements)
+        if (currentCartridge && currentCartridge.cable) {
+            const dpi = parseInt(printerDpi.value);
+            const foldPx = mmToPx(currentCartridge.foldAt, dpi);
+            const tailLenPx = mmToPx(currentCartridge.tailLen, dpi);
+            const tailWidthPx = mmToPx(currentCartridge.tailWidth, dpi);
+            const tailYOffset = Math.round((labelHeightPx - tailWidthPx) / 2);
+
+            // Tail area (grey, right side, half width, centered)
+            ctx.fillStyle = '#e0e0e0';
+            ctx.fillRect(labelWidthPx, tailYOffset, tailLenPx, tailWidthPx);
+
+            // Tail outline
+            ctx.strokeStyle = '#aaaaaa';
+            ctx.lineWidth = 1 / canvasScale;
+            ctx.setLineDash([]);
+            ctx.strokeRect(labelWidthPx, tailYOffset, tailLenPx, tailWidthPx);
+
+            // "TAPE" label on tail
+            ctx.fillStyle = '#999999';
+            ctx.font = `${Math.max(8, Math.round(tailWidthPx * 0.4))}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('TAPE', labelWidthPx + tailLenPx / 2, tailYOffset + tailWidthPx / 2);
+
+            // Fold line (dashed, at center of print area)
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 1 / canvasScale;
+            ctx.setLineDash([4 / canvasScale, 4 / canvasScale]);
+            ctx.beginPath();
+            ctx.moveTo(foldPx, 0);
+            ctx.lineTo(foldPx, labelHeightPx);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Fold label
+            ctx.fillStyle = '#ff6b6b';
+            ctx.font = `${Math.max(7, Math.round(9))}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText('FOLD', foldPx, 1);
+        }
 
         // Draw elements
         for (const el of elements) {

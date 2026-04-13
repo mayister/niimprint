@@ -148,13 +148,13 @@ class NiimbotD110 {
 
     responder() {
         return new Promise((resolve) => {
-            function handleCharacteristicValueChanged(event) {
+            const handler = (event) => {
+                this.channel.removeEventListener('characteristicvaluechanged', handler);
                 const value = event.target.value;
                 const responseValue = new Uint8Array(value.buffer);
                 resolve(responseValue);
-            }
-  
-            this.channel.addEventListener('characteristicvaluechanged', handleCharacteristicValueChanged);
+            };
+            this.channel.addEventListener('characteristicvaluechanged', handler);
         });
     }
 
@@ -239,7 +239,7 @@ class NiimbotD110 {
         const data = packet.data;
 
         if (data[0] == 0) {
-            return None;
+            return null;
         }
 
         const uuid = data.slice(0, 8);
@@ -271,12 +271,12 @@ class NiimbotD110 {
 
     async heartbeat() {
         const packet = await this.transceive(RequestCodeEnum.HEARTBEAT, [0x01]);
-        closingstate = None
-        powerlevel = None
-        paperstate = None
-        rfidreadstate = None
+        let closingstate = null;
+        let powerlevel = null;
+        let paperstate = null;
+        let rfidreadstate = null;
 
-        switch(packet.length()) {
+        switch(packet.data.length) {
             case 20:
                 paperstate = packet.data[18];
                 rfidreadstate = packet.data[19];
