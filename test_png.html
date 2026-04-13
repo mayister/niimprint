@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Text to Base64 PNG</title>
+</head>
+<body>
+    <input type="text" id="userInput" placeholder="Enter your text here">
+    <button onclick="drawText()">Draw Text</button>
+    <canvas id="canvas" width="96" height="232" style="display:none;"></canvas>
+    <img id="outputImage" src="" alt="Output Image">
+    <p id="base64Output"></p>
+
+    <script>
+        function drawText() {
+            var text = document.getElementById('userInput').value;
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Fill the canvas with white color
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (canvas.width < canvas.height) {
+                // Rotate the canvas 90 degrees
+                ctx.translate(canvas.width / 2, canvas.height / 2);
+                ctx.rotate(Math.PI / 2);
+                ctx.translate(-canvas.height / 2, -canvas.width / 2);
+            }
+
+            // Set text properties
+            ctx.fillStyle = 'black';
+            ctx.font = '40px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            if (text == '') {
+                text = new Date(Date.now()).toLocaleDateString();
+            }
+            // Draw the text in the center of the canvas
+            if (canvas.width > canvas.height) {
+                ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+            }
+            else {
+                ctx.fillText(text, canvas.height / 2, canvas.width / 2);
+            }
+
+            // Encode the canvas to a base64 PNG string
+            const base64String = canvas.toDataURL('image/png');
+            
+            // Display the base64 PNG string
+            document.getElementById('outputImage').src = base64String;
+            document.getElementById('base64Output').textContent = base64String;
+        }
+    </script>
+</body>
+</html>

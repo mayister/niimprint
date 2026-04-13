@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bluetooth Example</title>
+</head>
+<body>
+  <button id="connect">Connect & Write</button>
+
+  <script>
+    document.getElementById('connect').addEventListener('click', async () => {
+      try {
+        // Request the Bluetooth device
+        const device = await navigator.bluetooth.requestDevice({
+            filters: [
+                { namePrefix: "B" },
+                { namePrefix: "D" },
+                { services: ['e7810a71-73ae-499d-8c15-faa9aef0c3f2'] }
+            ]
+        });
+
+        // Connect to the GATT server
+        const server = await device.gatt.connect();
+
+        // Get the primary service
+        const service = await server.getPrimaryService('e7810a71-73ae-499d-8c15-faa9aef0c3f2');
+
+        // Get the characteristic to write to
+        const writeCharacteristic = await service.getCharacteristic('bef8d6c9-9c21-4c9e-b632-bd58c1009f9f');
+
+        // Get the characteristic to read from (it could be the same or different characteristic)
+        const readCharacteristic = await service.getCharacteristic('bef8d6c9-9c21-4c9e-b632-bd58c1009f9f');
+
+        // Create a Uint8Array with the value you want to write
+        const valueToWrite = new Uint8Array([0x55, 0x55, 0x1a, 0x01, 0x01, 0x1a, 0xaa, 0xaa]);
+
+        // Write the value with response
+        await writeCharacteristic.writeValueWithResponse(valueToWrite);
+        console.log('Value written successfully');
+
+        // Read the response from the characteristic
+        const response = await readCharacteristic.readValue();
+        const responseValue = new Uint8Array(response.buffer);
+        console.log('Response received:', responseValue);
+
+        // Handle the response data
+        // For example, converting the Uint8Array to a string if the response is text-based
+        const responseString = new TextDecoder().decode(responseValue);
+        console.log('Response as string:', responseString);
+
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    });
+  </script>
+</body>
+</html>
